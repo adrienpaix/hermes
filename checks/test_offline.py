@@ -19,6 +19,10 @@ class Page(HTMLParser):
 
 
 class Navigation(unittest.TestCase):
+    def test_homepage_language(self):
+        tags = Page("index.html").tags
+        self.assertEqual([a.get("lang") for t, a in tags if t == "html"], ["fr"])
+
     def test_privacy_link(self):
         page = Page("index.html")
         self.assertIn(("a", "privacy.html"), [(t, a.get("href")) for t, a in page.tags])
